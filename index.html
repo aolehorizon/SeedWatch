@@ -1,0 +1,387 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOVA — Edge Intelligence</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --bg:#090b12;
+  --panel:#111521;
+  --panel2:#151b29;
+  --border:rgba(255,255,255,.075);
+  --text:#e9edf7;
+  --muted:#7f8ba3;
+  --blue:#6488ff;
+  --cyan:#48d9df;
+  --purple:#a78bfa;
+  --green:#51dfa5;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;background:var(--bg);color:var(--text);
+ font-family:Inter,"Microsoft YaHei",sans-serif;
+ min-height:100vh;
+}
+body:before{
+ content:"";position:fixed;inset:0;pointer-events:none;
+ background:radial-gradient(ellipse at 75% 0%,rgba(75,101,205,.12),transparent 40%),
+ radial-gradient(ellipse at 0% 100%,rgba(77,73,180,.08),transparent 40%);
+}
+.layout{display:flex;min-height:100vh;position:relative}
+.sidebar{
+ width:245px;flex-shrink:0;padding:27px 17px;
+ border-right:1px solid var(--border);
+ display:flex;flex-direction:column;
+ background:rgba(11,14,23,.85);
+}
+.logo{display:flex;align-items:center;gap:12px;padding:0 12px 37px}
+.logo-icon{
+ width:37px;height:37px;border-radius:12px;
+ display:grid;place-items:center;font-size:20px;
+ background:linear-gradient(135deg,#6488ff,#a78bfa);
+ box-shadow:0 0 25px #6488ff55;
+}
+.logo strong{font-size:18px;letter-spacing:3px}
+.logo small{display:block;font-size:9px;color:var(--muted);letter-spacing:2px;margin-top:4px}
+.nav-label{font-size:10px;color:#64718a;letter-spacing:1.8px;padding:0 13px;margin:15px 0 12px}
+.nav{
+ padding:12px 13px;border-radius:9px;margin:3px 0;
+ display:flex;align-items:center;gap:12px;
+ color:#8490a8;font-size:13px;cursor:pointer;transition:.2s;
+}
+.nav:hover,.nav.active{background:#1b2337;color:white}
+.nav.active{box-shadow:inset 2px 0 var(--blue)}
+.nav .ico{width:19px;text-align:center;font-size:16px}
+.nav .count{margin-left:auto;font-size:10px;background:#28365b;padding:3px 7px;border-radius:5px;color:#9db3ff}
+.sidebar-bottom{margin-top:auto}
+.profile{padding:15px 10px;border-top:1px solid var(--border);display:flex;gap:10px;align-items:center}
+.avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#4c80e8,#b58cf4);display:grid;place-items:center;font-size:13px;font-weight:bold}
+.profile b{font-size:12px}.profile small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
+main{flex:1;min-width:0;padding:27px 36px 45px;max-width:1700px;margin:auto}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:32px}
+.breadcrumb{font-size:12px;color:var(--muted)}
+.breadcrumb span{color:#dce3f5}
+.top-actions{display:flex;align-items:center;gap:13px}
+.live{font-size:11px;color:var(--green);display:flex;align-items:center;gap:7px}
+.dot{width:7px;height:7px;background:var(--green);border-radius:50%;box-shadow:0 0 10px var(--green)}
+.icon-btn{border:1px solid var(--border);background:var(--panel);color:#aab5ca;border-radius:9px;padding:9px 12px;cursor:pointer}
+.header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:25px;gap:20px}
+.eyebrow{color:var(--blue);font-size:10px;letter-spacing:2px;font-weight:700;margin-bottom:10px}
+h1{font-size:29px;margin:0;letter-spacing:-1px}
+.subtitle{font-size:12px;color:var(--muted);margin-top:9px}
+.date{color:var(--muted);font-size:11px;font-family:'DM Mono',monospace}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
+.card{
+ background:linear-gradient(145deg,rgba(22,28,43,.96),rgba(15,19,30,.96));
+ border:1px solid var(--border);border-radius:13px;padding:19px;
+ min-width:0;position:relative;overflow:hidden;
+}
+.metric-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:11px}
+.metric-icon{width:31px;height:31px;border-radius:9px;display:grid;place-items:center;background:#6488ff19;color:#8da8ff;font-size:16px}
+.metric-value{font-size:29px;font-weight:700;letter-spacing:-1px;margin:18px 0 8px}
+.metric-value small{font-size:12px;color:#8490a8;font-weight:400;letter-spacing:0}
+.metric-foot{font-size:10px;color:var(--muted)}
+.up{color:var(--green)}
+.middle{display:grid;grid-template-columns:1.7fr 1fr;gap:15px;margin-top:17px}
+.card-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:19px}
+.card-heading h3{font-size:13px;margin:0;font-weight:600}
+.card-heading span{font-size:10px;color:var(--muted)}
+.chart{height:205px;position:relative}
+.chart svg{width:100%;height:100%;overflow:visible}
+.chart-labels{display:flex;justify-content:space-between;color:#66728a;font-size:9px;margin-top:4px;font-family:'DM Mono',monospace}
+.legend{display:flex;gap:17px;font-size:10px;color:var(--muted)}
+.legend i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px}
+.device-list{display:flex;flex-direction:column;gap:15px}
+.device{display:flex;align-items:center;gap:11px}
+.device-icon{width:37px;height:37px;border-radius:10px;background:#242d45;display:grid;place-items:center;font-size:17px}
+.device-info{flex:1;min-width:0}
+.device-info b{font-size:11px;display:block}
+.device-info small{font-size:9px;color:var(--muted);display:block;margin-top:5px}
+.status{font-size:9px;color:var(--green);background:#51dfa515;padding:5px 7px;border-radius:5px}
+.lower{display:grid;grid-template-columns:1.15fr .85fr;gap:15px;margin-top:17px}
+.progress-row{margin:18px 0}
+.progress-label{display:flex;justify-content:space-between;font-size:11px;margin-bottom:9px}
+.progress-label span:last-child{font-family:'DM Mono',monospace;color:#aab5ca}
+.track{height:6px;background:#252c3b;border-radius:10px;overflow:hidden}
+.fill{height:100%;border-radius:10px;transition:width .5s}
+.logs{display:flex;flex-direction:column;gap:13px}
+.log{display:flex;gap:10px;font-size:10px;align-items:flex-start}
+.log-time{font-family:'DM Mono',monospace;color:#6d7a93;white-space:nowrap}
+.log-message{color:#b5c0d4;line-height:1.5}
+.log-tag{font-size:9px;padding:3px 6px;border-radius:4px;margin-right:6px}
+.ok{color:var(--green);background:#51dfa515}
+.info{color:#8da8ff;background:#6488ff19}
+.warn{color:#f6c46b;background:#f6c46b17}
+.bottom-row{margin-top:17px;display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.ai-box{display:flex;align-items:center;gap:17px}
+.ai-symbol{width:54px;height:54px;border-radius:16px;background:linear-gradient(135deg,#536fdd,#9c75e8);display:grid;place-items:center;font-size:24px;box-shadow:0 0 30px #7969d944}
+.ai-box h3{font-size:13px;margin:0 0 6px}
+.ai-box p{font-size:10px;color:var(--muted);margin:0}
+.ai-state{margin-left:auto;color:var(--green);font-size:10px}
+.control-btn{background:#263d79;border:1px solid #536fba;color:white;border-radius:8px;padding:9px 13px;font-size:10px;cursor:pointer;transition:.2s}
+.control-btn:hover{background:#3655a0;transform:translateY(-1px)}
+.footer{margin-top:26px;text-align:center;color:#526078;font-size:9px;letter-spacing:1px}
+@media(max-width:1050px){
+ .sidebar{width:205px}
+ main{padding:24px}
+ .grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:720px){
+ .sidebar{width:60px;padding:20px 8px}
+ .logo{padding:0 3px 30px}.logo strong,.logo small,.nav-label,.nav:not(.active) .nav-text,.nav-text,.count,.profile>div:not(.avatar){display:none}
+ .nav{justify-content:center;padding:12px 0}
+ .profile{justify-content:center;padding:15px 0}
+ main{padding:20px 13px}
+ .header{align-items:flex-start;flex-direction:column}
+ .middle,.lower,.bottom-row{grid-template-columns:1fr}
+ .topbar{margin-bottom:24px}
+ h1{font-size:23px}
+ .date{display:none}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+ <div class="logo">
+  <div class="logo-icon">✳</div>
+  <div><strong>NOVA</strong><small>EDGE INTELLIGENCE</small></div>
+ </div>
+ <div class="nav-label">WORKSPACE</div>
+ <div class="nav active"><span class="ico">▦</span><span class="nav-text">总览 Dashboard</span></div>
+ <div class="nav"><span class="ico">◈</span><span class="nav-text">设备管理 Devices</span></div>
+ <div class="nav"><span class="ico">⌘</span><span class="nav-text">AI 模型 Models</span><span class="count">3</span></div>
+ <div class="nav"><span class="ico">⌁</span><span class="nav-text">数据中心 Analytics</span></div>
+ <div class="nav-label">SYSTEM</div>
+ <div class="nav"><span class="ico">⌗</span><span class="nav-text">事件日志 Logs</span></div>
+ <div class="nav"><span class="ico">⚙</span><span class="nav-text">系统设置 Settings</span></div>
+ <div class="sidebar-bottom">
+  <div class="profile">
+   <div class="avatar">N</div>
+   <div><b>Administrator</b><small>Personal Workspace</small></div>
+  </div>
+ </div>
+</aside>
+
+<main>
+ <div class="topbar">
+  <div class="breadcrumb">Workspace / <span>Overview</span></div>
+  <div class="top-actions">
+   <div class="live"><span class="dot"></span> ALL SYSTEMS OPERATIONAL</div>
+   <button class="icon-btn" id="refresh">↻</button>
+  </div>
+ </div>
+
+ <div class="header">
+  <div>
+   <div class="eyebrow">CONTROL CENTER / 01</div>
+   <h1>系统总览 <span style="color:#7186d6">.</span></h1>
+   <div class="subtitle">欢迎回来。这里是你的边缘智能设备运行中心。</div>
+  </div>
+  <div class="date" id="clock">2026.12.14 — 21:30:00</div>
+ </div>
+
+ <section class="grid">
+  <div class="card">
+   <div class="metric-top">在线设备 <div class="metric-icon">◈</div></div>
+   <div class="metric-value">08 <small>/ 10</small></div>
+   <div class="metric-foot"><span class="up">↑ 2 台</span> 较昨日增加</div>
+  </div>
+  <div class="card">
+   <div class="metric-top">AI 推理次数 <div class="metric-icon">⌘</div></div>
+   <div class="metric-value" id="inferences">12,846</div>
+   <div class="metric-foot"><span class="up">↑ 18.6%</span> 今日累计</div>
+  </div>
+  <div class="card">
+   <div class="metric-top">平均推理延迟 <div class="metric-icon">◷</div></div>
+   <div class="metric-value" id="latency">24.8 <small>ms</small></div>
+   <div class="metric-foot"><span class="up">↓ 3.2%</span> 性能表现良好</div>
+  </div>
+  <div class="card">
+   <div class="metric-top">系统运行时间 <div class="metric-icon">⌁</div></div>
+   <div class="metric-value">99.9<small>%</small></div>
+   <div class="metric-foot"><span class="up">● 稳定运行</span> 最近 30 天</div>
+  </div>
+ </section>
+
+ <section class="middle">
+  <div class="card">
+   <div class="card-heading">
+    <h3>设备性能监控</h3>
+    <div class="legend"><span><i style="background:#718eff"></i>CPU</span><span><i style="background:#48d9df"></i>GPU</span></div>
+   </div>
+   <div class="chart">
+    <svg viewBox="0 0 650 200" preserveAspectRatio="none">
+     <defs>
+      <linearGradient id="area" x1="0" y1="0" x2="0" y2="1">
+       <stop offset="0%" stop-color="#718eff" stop-opacity=".25"/>
+       <stop offset="100%" stop-color="#718eff" stop-opacity="0"/>
+      </linearGradient>
+     </defs>
+     <g stroke="#ffffff" stroke-opacity=".07" stroke-dasharray="4 5">
+      <path d="M0 25 H650 M0 65 H650 M0 105 H650 M0 145 H650 M0 185 H650"/>
+     </g>
+     <path id="cpuArea" d="" fill="url(#area)"/>
+     <path id="cpuLine" d="" fill="none" stroke="#718eff" stroke-width="2.5" stroke-linecap="round"/>
+     <path id="gpuLine" d="" fill="none" stroke="#48d9df" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+   </div>
+   <div class="chart-labels"><span>14:00</span><span>15:00</span><span>16:00</span><span>17:00</span><span>18:00</span><span>19:00</span><span>20:00</span></div>
+  </div>
+  <div class="card">
+   <div class="card-heading"><h3>设备连接状态</h3><span>VIEW ALL →</span></div>
+   <div class="device-list">
+    <div class="device"><div class="device-icon">▣</div><div class="device-info"><b>Edge Node 01</b><small>Jetson Orin · 192.168.1.101</small></div><span class="status">ONLINE</span></div>
+    <div class="device"><div class="device-icon">◉</div><div class="device-info"><b>Vision Camera</b><small>OpenMV · 192.168.1.102</small></div><span class="status">ONLINE</span></div>
+    <div class="device"><div class="device-icon">⌘</div><div class="device-info"><b>AI Accelerator</b><small>MaixCAM Pro · 192.168.1.103</small></div><span class="status">ONLINE</span></div>
+    <div class="device"><div class="device-icon">⌁</div><div class="device-info"><b>Sensor Hub</b><small>ESP32 · 192.168.1.104</small></div><span class="status">ONLINE</span></div>
+   </div>
+  </div>
+ </section>
+
+ <section class="lower">
+  <div class="card">
+   <div class="card-heading"><h3>硬件资源使用情况</h3><span>LIVE METRICS</span></div>
+   <div class="progress-row">
+    <div class="progress-label"><span>CPU Usage</span><span id="cpuNum">42%</span></div>
+    <div class="track"><div class="fill" id="cpuBar" style="width:42%;background:linear-gradient(90deg,#5277ef,#8ca6ff)"></div></div>
+   </div>
+   <div class="progress-row">
+    <div class="progress-label"><span>GPU Usage</span><span id="gpuNum">68%</span></div>
+    <div class="track"><div class="fill" id="gpuBar" style="width:68%;background:linear-gradient(90deg,#32bfc8,#62e4d9)"></div></div>
+   </div>
+   <div class="progress-row">
+    <div class="progress-label"><span>Memory</span><span id="memNum">56%</span></div>
+    <div class="track"><div class="fill" id="memBar" style="width:56%;background:linear-gradient(90deg,#956cde,#c3a1ff)"></div></div>
+   </div>
+   <div class="progress-row">
+    <div class="progress-label"><span>Temperature</span><span id="tempNum">53°C</span></div>
+    <div class="track"><div class="fill" id="tempBar" style="width:53%;background:linear-gradient(90deg,#df9658,#f1bd78)"></div></div>
+   </div>
+  </div>
+  <div class="card">
+   <div class="card-heading"><h3>系统事件</h3><span>RECENT ACTIVITY</span></div>
+   <div class="logs" id="logs">
+    <div class="log"><span class="log-time">21:26:08</span><div class="log-message"><span class="log-tag ok">SUCCESS</span>AI 模型加载完成</div></div>
+    <div class="log"><span class="log-time">21:24:35</span><div class="log-message"><span class="log-tag info">INFO</span>Vision Camera 建立连接</div></div>
+    <div class="log"><span class="log-time">21:20:12</span><div class="log-message"><span class="log-tag ok">SUCCESS</span>传感器数据同步完成</div></div>
+    <div class="log"><span class="log-time">21:16:44</span><div class="log-message"><span class="log-tag warn">WARNING</span>检测到 GPU 负载波动</div></div>
+    <div class="log"><span class="log-time">21:10:02</span><div class="log-message"><span class="log-tag info">INFO</span>系统监控服务已启动</div></div>
+   </div>
+  </div>
+ </section>
+
+ <section class="bottom-row">
+  <div class="card">
+   <div class="card-heading"><h3>AI 推理引擎</h3><span>MODEL STATUS</span></div>
+   <div class="ai-box">
+    <div class="ai-symbol">✳</div>
+    <div><h3>NOVA Vision v2.4</h3><p>Object Detection · INT8 · Edge Runtime</p></div>
+    <div class="ai-state" id="aiState">● RUNNING</div>
+   </div>
+   <div style="display:flex;justify-content:space-between;align-items:center;margin-top:22px">
+    <span style="font-size:10px;color:var(--muted)">推理引擎控制</span>
+    <button class="control-btn" id="engineBtn">暂停引擎</button>
+   </div>
+  </div>
+  <div class="card">
+   <div class="card-heading"><h3>快速操作</h3><span>QUICK ACTIONS</span></div>
+   <div style="display:flex;flex-wrap:wrap;gap:10px">
+    <button class="control-btn" onclick="addLog('INFO','已执行设备扫描')">⌕ 扫描设备</button>
+    <button class="control-btn" onclick="addLog('SUCCESS','模型状态检查完成')">⌘ 检查模型</button>
+    <button class="control-btn" onclick="addLog('INFO','监控数据已刷新')">↻ 刷新数据</button>
+    <button class="control-btn" onclick="addLog('SUCCESS','系统自检完成')">⚙ 系统自检</button>
+   </div>
+   <p style="font-size:10px;color:var(--muted);margin-top:21px">NOVA EDGE INTELLIGENCE PLATFORM</p>
+  </div>
+ </section>
+ <div class="footer">NOVA SYSTEMS © 2026 · BUILT FOR THE EDGE</div>
+</main>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+let engineRunning=true;
+let inference=12846;
+let cpuData=[35,42,38,53,46,60,49,57,44,62,51,42,55,47,58,43];
+let gpuData=[50,54,48,57,62,54,67,60,53,65,59,71,63,57,68,60];
+
+function drawChart(){
+ const makePath=data=>data.map((v,i)=>{
+  const x=i*650/(data.length-1);
+  const y=185-v*1.65;
+  return (i?'L':'M')+x+' '+y;
+ }).join(' ');
+ const p=makePath(cpuData);
+ $('cpuLine').setAttribute('d',p);
+ $('cpuArea').setAttribute('d',p+' L650 185 L0 185 Z');
+ $('gpuLine').setAttribute('d',makePath(gpuData));
+}
+drawChart();
+
+function random(min,max){return Math.floor(Math.random()*(max-min+1))+min}
+function updateMetrics(){
+ const cpu=random(30,65),gpu=random(45,80),mem=random(48,65),temp=random(48,62);
+ [['cpu',cpu],['gpu',gpu],['mem',mem]].forEach(([key,value])=>{
+  $(key+'Num').textContent=value+'%';
+  $(key+'Bar').style.width=value+'%';
+ });
+ $('tempNum').textContent=temp+'°C';
+ $('tempBar').style.width=temp+'%';
+ $('latency').innerHTML=random(20,29)+'.'+random(0,9)+' <small>ms</small>';
+ if(engineRunning){
+  inference+=random(2,9);
+  $('inferences').textContent=inference.toLocaleString('en-US');
+ }
+ cpuData.push(cpu);gpuData.push(gpu);
+ cpuData.shift();gpuData.shift();
+ drawChart();
+}
+function addLog(type,message){
+ const time=new Date().toLocaleTimeString('zh-CN',{hour12:false});
+ const tag=type==='SUCCESS'?'ok':type==='WARNING'?'warn':'info';
+ const item=document.createElement('div');
+ item.className='log';
+ const t=document.createElement('span');
+ t.className='log-time';t.textContent=time;
+ const content=document.createElement('div');
+ content.className='log-message';
+ const label=document.createElement('span');
+ label.className='log-tag '+tag;label.textContent=type;
+ content.append(label,document.createTextNode(message));
+ item.append(t,content);
+ $('logs').prepend(item);
+ while($('logs').children.length>5)$('logs').lastElementChild.remove();
+}
+function updateClock(){
+ $('clock').textContent=new Date().toLocaleString('zh-CN',{
+  year:'numeric',month:'2-digit',day:'2-digit',
+  hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false
+ }).replaceAll('/','.');
+}
+setInterval(()=>{updateMetrics();updateClock()},2500);
+updateClock();
+
+$('engineBtn').addEventListener('click',()=>{
+ engineRunning=!engineRunning;
+ $('engineBtn').textContent=engineRunning?'暂停引擎':'启动引擎';
+ $('aiState').textContent=engineRunning?'● RUNNING':'● PAUSED';
+ $('aiState').style.color=engineRunning?'var(--green)':'#f6c46b';
+ addLog('INFO',engineRunning?'AI 推理引擎已启动':'AI 推理引擎已暂停');
+});
+$('refresh').addEventListener('click',()=>{
+ updateMetrics();
+ addLog('SUCCESS','监控数据已手动刷新');
+});
+document.querySelectorAll('.nav').forEach(nav=>{
+ nav.addEventListener('click',()=>{
+  document.querySelectorAll('.nav').forEach(n=>n.classList.remove('active'));
+  nav.classList.add('active');
+ });
+});
+</script>
+</body>
+</html>
