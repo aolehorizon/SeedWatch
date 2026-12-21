@@ -1,0 +1,303 @@
+{
+  "status": "success",
+  "algorithm_version": "0.2.0",
+  "stage": "localization",
+  "markers": {
+    "detected_ids": [
+      1,
+      2,
+      3,
+      4,
+      10,
+      11
+    ],
+    "reference_ids": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "orientation_ids": [
+      10,
+      11
+    ],
+    "unexpected_ids": []
+  },
+  "camera_registration": {
+    "status": "success",
+    "method": "aruco_homography",
+    "detected_markers": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "reprojection_error_px": 0.2074
+  },
+  "grid": {
+    "status": "success",
+    "orientation_marker_ids": [
+      10,
+      11
+    ],
+    "rotation_deg": 3.9489,
+    "origin_mm": [
+      113.9909,
+      80.1822
+    ],
+    "expected_marker_distance_mm": 328.4935,
+    "measured_marker_distance_mm": 328.5093,
+    "warnings": []
+  },
+  "units": [
+    {
+      "unit_id": "unit_01",
+      "grid_position": {
+        "row": 0,
+        "col": 0
+      },
+      "status": "success",
+      "polygon_mm": [
+        [
+          113.9909,
+          80.1822
+        ],
+        [
+          203.7772,
+          86.3802
+        ],
+        [
+          197.5792,
+          176.1665
+        ],
+        [
+          107.7929,
+          169.9685
+        ]
+      ],
+      "warnings": []
+    },
+    {
+      "unit_id": "unit_02",
+      "grid_position": {
+        "row": 0,
+        "col": 1
+      },
+      "status": "success",
+      "polygon_mm": [
+        [
+          223.7297,
+          87.7575
+        ],
+        [
+          313.5161,
+          93.9556
+        ],
+        [
+          307.318,
+          183.7419
+        ],
+        [
+          217.5317,
+          177.5439
+        ]
+      ],
+      "warnings": []
+    },
+    {
+      "unit_id": "unit_03",
+      "grid_position": {
+        "row": 0,
+        "col": 2
+      },
+      "status": "success",
+      "polygon_mm": [
+        [
+          333.4686,
+          95.3329
+        ],
+        [
+          423.2549,
+          101.5309
+        ],
+        [
+          417.0569,
+          191.3173
+        ],
+        [
+          327.2706,
+          185.1192
+        ]
+      ],
+      "warnings": []
+    },
+    {
+      "unit_id": "unit_04",
+      "grid_position": {
+        "row": 1,
+        "col": 0
+      },
+      "status": "success",
+      "polygon_mm": [
+        [
+          106.4155,
+          189.921
+        ],
+        [
+          196.2019,
+          196.1191
+        ],
+        [
+          190.0038,
+          285.9054
+        ],
+        [
+          100.2175,
+          279.7074
+        ]
+      ],
+      "warnings": []
+    },
+    {
+      "unit_id": "unit_05",
+      "grid_position": {
+        "row": 1,
+        "col": 1
+      },
+      "status": "success",
+      "polygon_mm": [
+        [
+          216.1544,
+          197.4964
+        ],
+        [
+          305.9407,
+          203.6944
+        ],
+        [
+          299.7427,
+          293.4807
+        ],
+        [
+          209.9564,
+          287.2827
+        ]
+      ],
+      "warnings": []
+    },
+    {
+      "unit_id": "unit_06",
+      "grid_position": {
+        "row": 1,
+        "col": 2
+      },
+      "status": "success",
+      "polygon_mm": [
+        [
+          325.8932,
+          205.0718
+        ],
+        [
+          415.6796,
+          211.2698
+        ],
+        [
+          409.4815,
+          301.0561
+        ],
+        [
+          319.6952,
+          294.8581
+        ]
+      ],
+      "warnings": []
+    },
+    {
+      "unit_id": "unit_07",
+      "grid_position": {
+        "row": 2,
+        "col": 0
+      },
+      "status": "success",
+      "polygon_mm": [
+        [
+          98.8402,
+          299.6599
+        ],
+        [
+          188.6265,
+          305.8579
+        ],
+        [
+          182.4285,
+          395.6442
+        ],
+        [
+          92.6422,
+          389.4462
+        ]
+      ],
+      "warnings": []
+    },
+    {
+      "unit_id": "unit_08",
+      "grid_position": {
+        "row": 2,
+        "col": 1
+      },
+      "status": "success",
+      "polygon_mm": [
+        [
+          208.579,
+          307.2352
+        ],
+        [
+          298.3654,
+          313.4333
+        ],
+        [
+          292.1673,
+          403.2196
+        ],
+        [
+          202.381,
+          397.0216
+        ]
+      ],
+      "warnings": []
+    },
+    {
+      "unit_id": "unit_09",
+      "grid_position": {
+        "row": 2,
+        "col": 2
+      },
+      "status": "success",
+      "polygon_mm": [
+        [
+          318.3179,
+          314.8106
+        ],
+        [
+          408.1042,
+          321.0086
+        ],
+        [
+          401.9062,
+          410.7949
+        ],
+        [
+          312.1198,
+          404.5969
+        ]
+      ],
+      "warnings": []
+    }
+  ],
+  "warnings": [],
+  "synthetic_truth": {
+    "origin_x_mm": 114.0,
+    "origin_y_mm": 80.0,
+    "rotation_deg": 4.0
+  }
+}
